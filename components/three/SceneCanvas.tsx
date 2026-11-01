@@ -4,7 +4,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Grid } from "@react-three/drei";
 import * as THREE from "three";
-import { scrollBus } from "./scrollBus";
+import { sceneProgress, scrollBus } from "./scrollBus";
 import { routeCurve, truckTFromProgress } from "./routeCurve";
 import AsphaltPlant from "./AsphaltPlant";
 import RouteLine from "./RouteLine";
@@ -78,7 +78,7 @@ function CameraRig({ reduced }: { reduced: boolean }) {
       return;
     }
 
-    const p = scrollBus.p;
+    const p = sceneProgress(scrollBus.p);
     keyPose(p, pose.pos, pose.look);
 
     // Blend into truck-follow during the haul act

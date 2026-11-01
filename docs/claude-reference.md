@@ -13,10 +13,10 @@ The homepage (`/`) is a **server + client split** for SEO and CLS.
 |------|------|
 | `app/page.tsx` | Server entry — wraps story in `#home-story` |
 | `components/story/StorySections.tsx` | **Server component** — all 6 act sections, copy, links, tickers |
-| `components/story/HomeEnhancer.tsx` | **Client component** — WebGL canvas, Lenis, GSAP ScrollTrigger |
+| `components/story/HomeEnhancer.tsx` | **Client component** — Lenis + GSAP, mounts `SceneCanvas` after hydration |
 | `components/story/Stagger.tsx` | Server-safe heading/reveal markup (`data-stagger`, `data-reveal`) |
 | `components/three/SceneCanvas.tsx` | R3F fixed canvas, scroll-driven camera (`scrollBus.p`) |
-| `components/three/scrollBus.ts` | Mutable `{ p: 0..1 }` shared by GSAP and R3F |
+| `components/three/scrollBus.ts` | Mutable `{ p }` plus `yardCover` / `sceneProgress` for the photo→3D handoff |
 
 ```tsx
 // app/page.tsx pattern — do not collapse back into one "use client" file
@@ -126,20 +126,21 @@ primitives compare by value and are safe.
 
 ---
 
-## 3D scene (R3F)
+## 3D scene (R3F) — after the yard, not under it
 
-- `SceneCanvas` is `dynamic(..., { ssr: false })`.
-- Fixed behind content: `fixed inset-0 z-0 pointer-events-none`.
-- Components: `AsphaltPlant`, `RouteLine`, `DustField`, `DataCluster`, `AgentOrbits`.
-- Camera keyframes in `SceneCanvas.tsx`; route curve in `routeCurve.ts`.
-- **`Truck.tsx` was removed** — do not re-add without wiring into `SceneCanvas`.
-- `lowPower` = `window.innerWidth < 768` (checked once on mount) → fewer particles, lower DPR.
+`SceneCanvas` mounts from `HomeEnhancer` with `next/dynamic` (`ssr: false`) on the tick after hydration. It stays under the fixed yard (`z-index: 1`) until scroll progress leaves the hero.
+
+`yardCover(p)` holds the photo and the `.story-rest` cream veil (`--story-veil`) at full opacity through `0.07`, then fades them out by `0.16`. `sceneProgress(p)` keeps the camera on the opening pose until that fade finishes, then maps the rest of the page onto the flight. The grid is the 3D ground you enter. It must not be visible while the truck photo is up.
+
+- Do not GSAP-pin the hero. Pinning crashed hydration (`insertBefore` → “We hit a bump”).
+- Do not put `.blueprint-grid` behind the yard photo.
+- **`Truck.tsx` was removed** — do not re-add.
 
 ### Reduced motion
 
 - `HomeEnhancer`: skips Lenis/GSAP when `prefers-reduced-motion: reduce`.
 - CSS: decorative animations gated in `@media (prefers-reduced-motion: no-preference)` in `globals.css`.
-- WebGL particle/line animation still runs under reduced motion — known gap if tightening a11y.
+- `HeroYardVideo` does not set `src` under reduced motion (poster only).
 
 ---
 
@@ -230,7 +231,11 @@ After homepage / CSS / Navbar changes: `npm run build && npm run test:e2e`.
 
 ### Homepage WebGL load (P1)
 
-`HomeEnhancer` does **not** mount `SceneCanvas` until after LCP (then `requestIdleCallback`). Under `prefers-reduced-motion: reduce`, WebGL is skipped entirely (blueprint fallback only) — Lenis/GSAP already no-op.
+`HomeEnhancer` mounts `SceneCanvas` behind the yard and fades the photo off after the hero. Do not pin the hero, and do not show the grid while the yard photo is opaque.
+
+### Homepage hero yard video
+
+The homepage opens on a **fixed** live-bottom yard loop (`/media/yard-sideload.mp4`, poster `/media/yard-sideload.jpg`) rendered once in `StorySections` (`YardBackdrop`). Tractor + rounded aluminum live-bottom, loader **beside the mid-body on the right** dumping into the tub (not the rear). Past the hero, `HomeEnhancer` fades that yard and the `.story-rest` cream veil together and the scroll camera flies the R3F scene. Do not GSAP-pin the hero (React `insertBefore` crash). `HeroYardVideo` sets `src` after mount and skips under `prefers-reduced-motion`. Reduced motion never mounts the canvas.
 
 ### CSP (enforcing)
 
@@ -261,4 +266,4 @@ Without keys, Turnstile is skipped (server warning in production only); honeypot
 
 ---
 
-*Last updated: Sep 13, 2026 — Playwright + Storybook design infra (no visual redesign).*
+*Last updated: Nov 1, 2026 — yard photo through the hero, then a crossfade into SceneCanvas. No hero pin.*

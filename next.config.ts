@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
     return [
       {
         // Long cache for public assets (Next already handles /_next/static)
-        source: "/:path(.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2))",
+        source: "/:path(.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2|mp4|webm))",
         headers: [
           {
             key: "Cache-Control",

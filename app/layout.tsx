@@ -145,7 +145,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Navbar />
-        <div className="overflow-x-hidden">
+        <div className="overflow-x-clip">
           <main id="main" className="relative z-10">
             {children}
           </main>

@@ -7,7 +7,7 @@ import { Line } from "@react-three/drei";
 import type { Line2 } from "three-stdlib";
 import { routeCurve } from "./routeCurve";
 import { WIRE_ORANGE, WireCone, WIRE_DIM } from "./wire";
-import { scrollBus } from "./scrollBus";
+import { sceneProgress, scrollBus } from "./scrollBus";
 
 /**
  * The glowing haul route from plant to dump site + the dump-site marker.
@@ -23,7 +23,7 @@ export default function RouteLine() {
     const mat = line.material;
     mat.dashOffset = -state.clock.elapsedTime * 1.4;
     // Route brightens during the haul act
-    const p = scrollBus.p;
+    const p = sceneProgress(scrollBus.p);
     const inHaul = p > 0.3 && p < 0.62;
     mat.opacity = THREE.MathUtils.lerp(mat.opacity, inHaul ? 0.95 : 0.4, 0.05);
   });

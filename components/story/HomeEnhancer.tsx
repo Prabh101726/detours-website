@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { scrollBus } from "@/components/three/scrollBus";
+import { scrollBus, yardCover } from "@/components/three/scrollBus";
 
 const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), {
   ssr: false,
@@ -13,129 +13,64 @@ const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), {
 
 export const HOME_STORY_ID = "home-story";
 
-type ClientEnv = {
-  reduced: boolean;
-  lowPower: boolean;
-  webglOk: boolean;
-};
+const SERVER_REDUCED = false;
+let reducedCache: boolean | null = null;
 
-const SERVER_ENV: ClientEnv = {
-  reduced: false,
-  lowPower: false,
-  webglOk: true,
-};
-
-let clientEnvCache: ClientEnv | null = null;
-
-function readClientEnv(): ClientEnv {
-  if (clientEnvCache) return clientEnvCache;
-
-  let webglOk = true;
-  try {
-    const c = document.createElement("canvas");
-    webglOk = !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    webglOk = false;
-  }
-  clientEnvCache = {
-    reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    lowPower: window.innerWidth < 768,
-    webglOk,
-  };
-  return clientEnvCache;
-}
-
-function useClientEnv() {
-  return useSyncExternalStore(
-    () => () => {},
-    readClientEnv,
-    () => SERVER_ENV,
-  );
-}
-
-function useIsClient() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-}
-
-/** Defer WebGL until after LCP (or idle) so the story copy paints first. */
-function useSceneAfterLcp(enabled: boolean) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!enabled) {
-      setReady(false);
-      return;
-    }
-
-    let cancelled = false;
-    let idleId: number | undefined;
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    let po: PerformanceObserver | undefined;
-
-    const arm = () => {
-      if (cancelled) return;
-      setReady(true);
-    };
-
-    const schedule = () => {
-      if (cancelled) return;
-      if (typeof window.requestIdleCallback === "function") {
-        idleId = window.requestIdleCallback(() => arm(), { timeout: 2000 });
-      } else {
-        timeoutId = setTimeout(arm, 250);
-      }
-    };
-
-    try {
-      if (typeof PerformanceObserver !== "undefined") {
-        po = new PerformanceObserver((list) => {
-          if (list.getEntries().length > 0) {
-            po?.disconnect();
-            schedule();
-          }
-        });
-        po.observe({ type: "largest-contentful-paint", buffered: true });
-      }
-    } catch {
-      // fall through to idle / timeout
-    }
-
-    // Safety: LCP may already have fired, or never fire on some pages
-    timeoutId = setTimeout(() => {
-      po?.disconnect();
-      schedule();
-    }, 3500);
-
-    return () => {
-      cancelled = true;
-      po?.disconnect();
-      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timeoutId) clearTimeout(timeoutId);
-    };
-  }, [enabled]);
-
-  return ready;
+function readReduced(): boolean {
+  if (reducedCache !== null) return reducedCache;
+  reducedCache = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return reducedCache;
 }
 
 /**
- * Client-only layer: WebGL canvas + Lenis/GSAP scroll choreography.
- * Story copy lives in StorySections (server-rendered) for SEO and CLS.
+ * Client-only layer: Lenis/GSAP scroll choreography, plus the 3D scene
+ * after the hero. The yard photo stays opaque over the canvas until
+ * yardCover() falls, so the grid never paints on the truck. No ScrollTrigger
+ * pin — pinning the hero crashed hydration (insertBefore).
  */
 export default function HomeEnhancer() {
-  const isClient = useIsClient();
-  const { reduced, lowPower, webglOk } = useClientEnv();
-  const wantsScene = isClient && webglOk && !reduced;
-  const sceneReady = useSceneAfterLcp(wantsScene);
+  const reduced = useSyncExternalStore(
+    () => () => {},
+    readReduced,
+    () => SERVER_REDUCED,
+  );
+  const [showScene, setShowScene] = useState(false);
+  const [lowPower, setLowPower] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    const cores = navigator.hardwareConcurrency ?? 8;
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const low = cores <= 4 || (memory != null && memory <= 4);
+    const id = window.setTimeout(() => {
+      setLowPower(low);
+      setShowScene(true);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [reduced]);
 
   useEffect(() => {
     const root = document.getElementById(HOME_STORY_ID);
     if (!root || reduced) return;
+
+    const applyHandoff = (page: number) => {
+      scrollBus.p = page;
+      const cover = yardCover(page);
+      const yard = root.querySelector<HTMLElement>(".hero-yard");
+      if (yard) {
+        yard.style.opacity = String(cover);
+        yard.style.visibility = cover < 0.02 ? "hidden" : "";
+      }
+      root.style.setProperty("--story-veil", cover.toFixed(3));
+      const video = root.querySelector("video.hero-yard-video");
+        if (video instanceof HTMLVideoElement && video.readyState >= 2) {
+        if (cover < 0.02) {
+          if (!video.paused) video.pause();
+        } else if (video.paused) {
+          void video.play().catch(() => {});
+        }
+      }
+    };
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -146,14 +81,16 @@ export default function HomeEnhancer() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
+      const handoff = ScrollTrigger.create({
         trigger: root,
         start: "top top",
         end: "bottom bottom",
         onUpdate: (self) => {
-          scrollBus.p = self.progress;
+          applyHandoff(self.progress);
         },
       });
+
+      applyHandoff(handoff.progress);
 
       root.querySelectorAll<HTMLElement>("[data-stagger]").forEach((el) => {
         gsap.from(el.querySelectorAll(".sw"), {
@@ -199,23 +136,15 @@ export default function HomeEnhancer() {
       gsap.ticker.remove(raf);
       lenis.destroy();
       scrollBus.p = 0;
+      root.style.removeProperty("--story-veil");
+      const yard = root.querySelector<HTMLElement>(".hero-yard");
+      if (yard) {
+        yard.style.opacity = "";
+        yard.style.visibility = "";
+      }
     };
   }, [reduced]);
 
-  if (!isClient) return null;
-
-  const showScene = wantsScene && sceneReady;
-  const showFallback = reduced || !webglOk || !showScene;
-
-  return (
-    <>
-      {showScene && <SceneCanvas reduced={false} lowPower={lowPower} />}
-      {showFallback && (
-        <div
-          className="blueprint-grid fixed inset-0 z-0 opacity-60"
-          aria-hidden="true"
-        />
-      )}
-    </>
-  );
+  if (reduced || !showScene) return null;
+  return <SceneCanvas reduced={false} lowPower={lowPower} />;
 }

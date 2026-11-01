@@ -8,6 +8,17 @@ Public copy — footer, Terms, Privacy, Cookie Notice, Account Agreement, Driver
 
 Fleet customer invoices (POD → PDF in the mobile app) are issued by the trucking company, not by SRV Freight. Do not stamp this trade name on those PDFs.
 
+## Homepage (Nov 1, 2026)
+
+The live page is the yard-then-3D hybrid. Details and the crash history are in `docs/claude-reference.md`.
+
+- First screen is the fixed live-bottom yard: `/media/yard-sideload.mp4` with poster `/media/yard-sideload.jpg`, rendered in `StorySections` (`YardBackdrop`) and started by `HeroYardVideo`. Tractor and rounded aluminum tub, loader beside the mid-body on the right. That clip stays. Do not swap it for another plant video.
+- `SceneCanvas` mounts from `HomeEnhancer` after hydration (`next/dynamic`, `ssr: false`). It sits under the yard. `yardCover` keeps the photo and the `.story-rest` cream veil opaque through scroll progress `0.07`, then fades them out by `0.16`. `sceneProgress` holds the camera on the opening pose until that fade ends, then maps the rest of the page onto the flight.
+- The plant in the 3D world is the wireframe `AsphaltPlant`. A generated dusk plant clip was tried in its place and removed the same day. Do not put that clip, or any third-party plant video, back on the grid.
+- Do not GSAP-pin the hero. Pinning crashed hydration (`insertBefore` → “We hit a bump”). Do not paint `.blueprint-grid` on top of the yard photo. The grid is the 3D ground you enter after the fade.
+- Reduced motion: no canvas, poster only, Lenis/GSAP skipped.
+- `next.config.ts` long-caches `mp4` and `webm` with the other public assets. `app/layout.tsx` uses `overflow-x-clip` so the sticky navbar still works.
+
 ## Skill routing
 
 When the user's request matches an available skill, invoke it via the Skill tool. When in doubt, invoke the skill.

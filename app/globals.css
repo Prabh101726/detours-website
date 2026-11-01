@@ -248,6 +248,105 @@
     background-size: 28px 28px;
   }
 
+  /* ─── Homepage hero — real-world plant yard under a light wash ─── */
+  .hero-yard {
+    position: fixed;
+    inset: 0;
+    /* Above the WebGL canvas (z-0), under the story copy (z-10). */
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .story-rest {
+    position: relative;
+    z-index: 10;
+    background: transparent;
+  }
+
+  /* Cream wash over the yard. Opacity is scrubbed by HomeEnhancer (--story-veil)
+     so it leaves with the photo and does not sit on the 3D scene as a second page. */
+  .story-rest::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--story-veil, 1);
+    background: linear-gradient(
+      180deg,
+      rgba(252, 251, 249, 0) 0%,
+      rgba(252, 251, 249, 0.22) 22%,
+      rgba(252, 251, 249, 0.7) 55%,
+      rgba(252, 251, 249, 0.94) 100%
+    );
+  }
+
+  .hero-yard-still,
+  .hero-yard-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Bias slightly right so the side-load (loader at mid-tub) stays in view. */
+    object-position: 58% 48%;
+  }
+
+  .hero-yard-video {
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+
+  .hero-yard-video[src] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-yard-video {
+      display: none;
+    }
+  }
+
+  .hero-yard-wash {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(252, 251, 249, 0.9) 0%,
+        rgba(252, 251, 249, 0.62) 36%,
+        rgba(252, 251, 249, 0.2) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(252, 251, 249, 0.4) 0%,
+        transparent 42%
+      );
+  }
+
+  @media (max-width: 767px) {
+    .hero-yard-still,
+    .hero-yard-video {
+      object-position: 70% 46%;
+    }
+
+    .hero-yard-wash {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(252, 251, 249, 0.82) 0%,
+          rgba(252, 251, 249, 0.55) 42%,
+          rgba(252, 251, 249, 0.4) 100%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(252, 251, 249, 0.7) 0%,
+          rgba(252, 251, 249, 0.28) 100%
+        );
+    }
+  }
+
   /* ─── Blueprint grid — faint engineering paper lines ─── */
   .blueprint-grid {
     background-image:

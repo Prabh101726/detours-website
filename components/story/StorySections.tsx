@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { StaggerHeading, Reveal } from "./Stagger";
+import HeroYardVideo from "./HeroYardVideo";
 import {
   Apple,
   ArrowDown,
@@ -54,10 +56,27 @@ function ActKicker({ n, label }: { n: string; label: string }) {
   );
 }
 
+function YardBackdrop() {
+  return (
+    <div className="hero-yard" aria-hidden="true">
+      <Image
+        src="/media/yard-sideload.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="hero-yard-still"
+      />
+      <HeroYardVideo />
+      <div className="hero-yard-wash" />
+    </div>
+  );
+}
+
 function ActHero() {
   return (
-    <section className="relative z-10 flex min-h-svh flex-col justify-center px-6 md:px-12 lg:px-20">
-      <div className="mx-auto w-full max-w-7xl">
+    <section className="relative z-10 isolate flex min-h-svh flex-col justify-center px-6 md:px-12 lg:px-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
         <Reveal delay={0.1} className="mb-8">
           <p className="hud-label flex flex-wrap items-center gap-3">
             <span className="status-dot inline-block" />
@@ -99,7 +118,7 @@ function ActHero() {
         </Reveal>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block" aria-hidden="true">
         <HudChip
           className="absolute right-[8%] top-[24%]"
           icon={<Satellite size={16} />}
@@ -125,7 +144,7 @@ function ActHero() {
 
       <Reveal
         delay={0.8}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
       >
         <p className="hud-label flex flex-col items-center gap-3">
           SCROLL TO ENTER THE YARD
@@ -409,12 +428,15 @@ function ActFinale() {
 export default function StorySections() {
   return (
     <>
+      <YardBackdrop />
       <ActHero />
-      <ActDispatch />
-      <ActHaul />
-      <ActPod />
-      <ActAgents />
-      <ActFinale />
+      <div className="story-rest">
+        <ActDispatch />
+        <ActHaul />
+        <ActPod />
+        <ActAgents />
+        <ActFinale />
+      </div>
     </>
   );
 }
