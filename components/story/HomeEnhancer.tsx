@@ -98,7 +98,14 @@ export default function HomeEnhancer() {
           duration: 0.95,
           ease: "power3.out",
           stagger: 0.055,
-          scrollTrigger: { trigger: el, start: "top 80%" },
+          // Avoid leaving words stuck in the from-state when Lenis/layout
+          // settle after ScrollTrigger measures (common on mobile Safari).
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            toggleActions: "play none none none",
+          },
         });
       });
 
@@ -109,7 +116,12 @@ export default function HomeEnhancer() {
           duration: 0.9,
           ease: "power3.out",
           delay: parseFloat(el.dataset.delay ?? "0"),
-          scrollTrigger: { trigger: el, start: "top 85%" },
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
         });
       });
 
@@ -123,12 +135,19 @@ export default function HomeEnhancer() {
           v: value,
           duration: 1.7,
           ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 85%" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            toggleActions: "play none none none",
+          },
           onUpdate: () => {
             el.textContent = `${prefix}${state.v.toFixed(decimals)}${suffix}`;
           },
         });
       });
+
+      // Remeasure after first paint + fonts so above-the-fold triggers fire on phones.
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, root);
 
     return () => {

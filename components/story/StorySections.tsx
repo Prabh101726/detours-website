@@ -118,23 +118,24 @@ function ActHero() {
         </Reveal>
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+        {/* One chip always visible on phones — the old lg:block hid all hero motion. */}
         <HudChip
-          className="absolute right-[8%] top-[24%]"
+          className="absolute right-4 top-[16%] max-w-[min(100%,16.5rem)] sm:right-[8%] sm:top-[24%] sm:max-w-none"
           icon={<Satellite size={16} />}
           label="GPS · LIVE"
           value="TRUCK 1408 · 68 KM/H"
           float={0.4}
         />
         <HudChip
-          className="absolute right-[16%] top-[52%]"
+          className="absolute right-[16%] top-[52%] hidden sm:flex"
           icon={<ReceiptText size={16} />}
           label="POD #98879"
           value="APPROVED · 39.42 T"
           float={1.6}
         />
         <HudChip
-          className="absolute right-[6%] top-[72%]"
+          className="absolute right-[6%] top-[72%] hidden lg:flex"
           icon={<Activity size={16} />}
           label="AGENT · BILLING"
           value="INVOICE DRAFTED $555.91"
