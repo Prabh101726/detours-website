@@ -3,10 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Muted looping plant-yard clip for the homepage hero.
- * `src` is in the markup so mobile Safari can buffer before hydration.
- * Audio was stripped from the file — iOS often blocks autoplay on muted
- * clips that still carry an AAC track.
+ * Muted looping plant-yard clip for the homepage hero (desktop).
+ * Phones and reduced-motion get the poster still only — Instagram/iOS
+ * autoplay + wash tradeoffs were not reliable enough to keep fighting.
  */
 export default function HeroYardVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -14,7 +13,13 @@ export default function HeroYardVideo() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const skipVideo =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(max-width: 767px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches;
+
+    if (skipVideo) {
       el.removeAttribute("src");
       el.load();
       return;
@@ -35,13 +40,6 @@ export default function HeroYardVideo() {
     el.addEventListener("canplay", tryPlay);
     document.addEventListener("visibilitychange", tryPlay);
     window.addEventListener("pageshow", tryPlay);
-    const unlock = () => {
-      tryPlay();
-      window.removeEventListener("touchstart", unlock);
-      window.removeEventListener("pointerdown", unlock);
-    };
-    window.addEventListener("touchstart", unlock, { once: true, passive: true });
-    window.addEventListener("pointerdown", unlock, { once: true });
 
     tryPlay();
 
@@ -50,8 +48,6 @@ export default function HeroYardVideo() {
       el.removeEventListener("canplay", tryPlay);
       document.removeEventListener("visibilitychange", tryPlay);
       window.removeEventListener("pageshow", tryPlay);
-      window.removeEventListener("touchstart", unlock);
-      window.removeEventListener("pointerdown", unlock);
     };
   }, []);
 
@@ -65,7 +61,7 @@ export default function HeroYardVideo() {
       loop
       playsInline
       autoPlay
-      preload="auto"
+      preload="metadata"
       aria-hidden="true"
     />
   );

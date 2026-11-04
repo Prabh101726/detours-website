@@ -235,7 +235,7 @@ After homepage / CSS / Navbar changes: `npm run build && npm run test:e2e`.
 
 ### Homepage hero yard video
 
-The homepage opens on a **fixed** live-bottom yard loop (`/media/yard-sideload.mp4`, poster `/media/yard-sideload.jpg`) rendered once in `StorySections` (`YardBackdrop`). Tractor + rounded aluminum live-bottom, loader **beside the mid-body on the right** dumping into the tub (not the rear). On desktop, `HomeEnhancer` fades that yard into the R3F scene via `yardCover` / `sceneProgress`. On phones (`pointer: coarse` or ≤767px): **no WebGL**, **no Lenis** (native scroll), yard stays up the whole page — WebGL freezes Safari and Lenis breaks ScrollTrigger. The MP4 must be silent Baseline H.264 (`-an`); an AAC track blocks iOS autoplay even when muted. `src` stays in the video markup. Do not GSAP-pin the hero. Reduced motion never mounts the canvas.
+The homepage opens on a **fixed** live-bottom yard (`/media/yard-sideload.mp4`, poster `/media/yard-sideload.jpg`) rendered once in `StorySections` (`YardBackdrop`). Tractor + rounded aluminum live-bottom, loader **beside the mid-body on the right** dumping into the tub (not the rear). On desktop the MP4 loops, then `HomeEnhancer` fades that yard into the R3F scene via `yardCover` / `sceneProgress`. On phones (`pointer: coarse` or ≤767px): **poster still only** (video `display:none` + `src` stripped), **no WebGL**, **no Lenis** (native scroll), yard stays up the whole page. Instagram/iOS autoplay vs cream-wash contrast was a lose-lose (Nov 4 2026) — do not reintroduce the mobile yard loop without a real device proof. Desktop MP4 must stay silent Baseline H.264 (`-an`). Do not GSAP-pin the hero. Reduced motion never mounts the canvas.
 
 ### CSP (enforcing)
 
@@ -266,4 +266,4 @@ Without keys, Turnstile is skipped (server warning in production only); honeypot
 
 ---
 
-*Last updated: Nov 1, 2026 — yard photo through the hero, then a crossfade into SceneCanvas. No hero pin.*
+*Last updated: Nov 4, 2026 — mobile yard is poster-only; desktop keeps the loop → 3D crossfade. No hero pin.*

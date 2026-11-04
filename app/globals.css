@@ -323,42 +323,14 @@
   }
 
   @media (max-width: 767px) {
-    .hero-yard-still,
-    .hero-yard-video {
+    .hero-yard-still {
       object-position: 70% 46%;
     }
 
-    /* Mobile: open the yard so the loader loop is visible again. Copy
-       contrast comes from .story-copy panels + darker muted text — not a
-       full-screen cream blanket (that killed the motion on Instagram). */
-    .hero-yard-wash {
-      background:
-        linear-gradient(
-          105deg,
-          rgba(252, 251, 249, 0.78) 0%,
-          rgba(252, 251, 249, 0.4) 36%,
-          rgba(252, 251, 249, 0.1) 62%,
-          rgba(252, 251, 249, 0.04) 100%
-        ),
-        linear-gradient(
-          180deg,
-          rgba(252, 251, 249, 0.28) 0%,
-          transparent 38%,
-          rgba(252, 251, 249, 0.22) 100%
-        );
-    }
-
-    #home-story .text-text-muted {
-      color: #3d3d44;
-    }
-
-    #home-story .story-copy {
-      border-radius: 0.9rem;
-      padding: 0.7rem 0.85rem;
-      margin-inline: -0.85rem;
-      background: rgba(252, 251, 249, 0.78);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+    /* Phones: poster still only. No yard MP4 — Instagram/iOS autoplay vs
+       copy contrast was a lose-lose. Match desktop wash for readable type. */
+    .hero-yard-video {
+      display: none;
     }
   }
 
