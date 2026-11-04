@@ -328,22 +328,39 @@
       object-position: 70% 46%;
     }
 
-    /* Keep mobile wash light enough that the yard loop is still readable —
-       the old 0.82 cream veil made a playing clip look like a still. */
+    /* Mobile: leave an upper-right window so the loader loop still reads as
+       motion, but cream the copy column hard — Instagram iPhone captures
+       showed muted body text disappearing into gravel/tire. */
     .hero-yard-wash {
       background:
-        linear-gradient(
-          180deg,
-          rgba(252, 251, 249, 0.55) 0%,
-          rgba(252, 251, 249, 0.28) 38%,
-          rgba(252, 251, 249, 0.12) 100%
+        radial-gradient(
+          ellipse 75% 58% at 88% 26%,
+          rgba(252, 251, 249, 0.04) 0%,
+          rgba(252, 251, 249, 0.5) 52%,
+          rgba(252, 251, 249, 0.9) 100%
         ),
         linear-gradient(
-          90deg,
-          rgba(252, 251, 249, 0.72) 0%,
-          rgba(252, 251, 249, 0.22) 55%,
-          rgba(252, 251, 249, 0.08) 100%
+          180deg,
+          rgba(252, 251, 249, 0.42) 0%,
+          rgba(252, 251, 249, 0.72) 52%,
+          rgba(252, 251, 249, 0.92) 100%
         );
+    }
+
+    .story-rest::before {
+      background: linear-gradient(
+        180deg,
+        rgba(252, 251, 249, 0.5) 0%,
+        rgba(252, 251, 249, 0.78) 24%,
+        rgba(252, 251, 249, 0.94) 55%,
+        rgba(252, 251, 249, 0.98) 100%
+      );
+    }
+
+    /* Darker muted copy over the yard photo (default #6f6f78 fails WCAG
+       against mid-tone gravel once the wash is open for motion). */
+    #home-story .text-text-muted {
+      color: #3d3d44;
     }
   }
 

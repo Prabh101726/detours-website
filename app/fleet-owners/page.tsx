@@ -101,7 +101,7 @@ export default function FleetOwners() {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden">
         <div className="grid-lines-fade absolute inset-0 dot-grid opacity-40 pointer-events-none" />
-        <div className="max-w-5xl mx-auto px-8 lg:px-16 pt-24 pb-16 relative">
+        <div className="max-w-5xl mx-auto px-8 lg:px-16 pt-28 pb-16 relative">
           <AnimatedSection instant>
             <p className={kicker}>For fleet owners</p>
             <h1

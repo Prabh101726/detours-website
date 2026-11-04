@@ -148,7 +148,9 @@ function ActHero() {
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
       >
         <p className="hud-label flex flex-col items-center gap-3">
-          SCROLL TO ENTER THE YARD
+          {/* Phones keep the yard fixed — there is no 3D "enter" handoff. */}
+          <span className="md:hidden">SCROLL TO KEEP GOING</span>
+          <span className="hidden md:inline">SCROLL TO ENTER THE YARD</span>
           <ArrowDown size={14} className="animate-float-orb text-brand-orange" />
         </p>
       </Reveal>
@@ -174,7 +176,7 @@ function ActDispatch() {
               tree.
             </p>
           </Reveal>
-          <Reveal delay={0.35} className="mt-8">
+          <Reveal delay={0.35} className="mt-10">
             <div className="glass-cosmic max-w-md p-5">
               <div className="mb-3 flex items-center justify-between">
                 <span className="hud-label--orange hud-label">INCOMING JOB</span>
