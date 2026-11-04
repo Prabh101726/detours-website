@@ -20,9 +20,9 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/fleet-owners", {
-  title: "For Fleet Owners — Run Your Whole Fleet From One App",
+  title: "For Fleet Owners — One App for the Whole Fleet",
   description:
-    "Detours replaces the whiteboard, paper tickets and the office admin. POD, invoicing, payroll, live tracking, compliance and AI agents — built for Ontario gravel and dump fleets.",
+    "Replace the whiteboard, paper tickets, and office admin. POD, invoicing, payroll, live tracking, and AI agents for Ontario gravel and dump fleets.",
 });
 
 const problems = [

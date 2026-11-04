@@ -35,6 +35,9 @@ export function withCanonical(
   const canonical = path === "/" ? "/" : path;
   const absoluteTitle = absolutePageTitle(meta.title);
 
+  // Next replaces openGraph/twitter per segment (no shallow merge with the
+  // layout). Re-assert the shared fields every page needs, or og:type /
+  // og:site_name / og:locale and twitter:card vanish from the HTML.
   return {
     ...meta,
     ...(absoluteTitle
@@ -47,11 +50,15 @@ export function withCanonical(
       canonical,
     },
     openGraph: {
+      type: "website",
+      siteName: "Detours",
+      locale: "en_CA",
       ...meta.openGraph,
       url: canonical,
       ...(absoluteTitle ? { title: absoluteTitle } : {}),
     },
     twitter: {
+      card: "summary_large_image",
       ...meta.twitter,
       ...(absoluteTitle ? { title: absoluteTitle } : {}),
     },
