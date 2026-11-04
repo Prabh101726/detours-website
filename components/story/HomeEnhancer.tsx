@@ -39,6 +39,12 @@ export default function HomeEnhancer() {
 
   useEffect(() => {
     if (reduced) return;
+    // Phones: skip WebGL. It freezes Safari / Android Chrome and the yard
+    // loop + GSAP are the motion that actually shows up on a handset.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const narrow = window.matchMedia("(max-width: 767px)").matches;
+    if (coarse || narrow) return;
+
     const cores = navigator.hardwareConcurrency ?? 8;
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     const low = cores <= 4 || (memory != null && memory <= 4);
@@ -53,9 +59,14 @@ export default function HomeEnhancer() {
     const root = document.getElementById(HOME_STORY_ID);
     if (!root || reduced) return;
 
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const narrow = window.matchMedia("(max-width: 767px)").matches;
+    const mobile = coarse || narrow;
+
     const applyHandoff = (page: number) => {
       scrollBus.p = page;
-      const cover = yardCover(page);
+      // On mobile there is no 3D scene — keep the yard photo up the whole way.
+      const cover = mobile ? 1 : yardCover(page);
       const yard = root.querySelector<HTMLElement>(".hero-yard");
       if (yard) {
         yard.style.opacity = String(cover);
@@ -63,7 +74,7 @@ export default function HomeEnhancer() {
       }
       root.style.setProperty("--story-veil", cover.toFixed(3));
       const video = root.querySelector("video.hero-yard-video");
-        if (video instanceof HTMLVideoElement && video.readyState >= 2) {
+      if (video instanceof HTMLVideoElement && video.readyState >= 2) {
         if (cover < 0.02) {
           if (!video.paused) video.pause();
         } else if (video.paused) {
@@ -74,11 +85,17 @@ export default function HomeEnhancer() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const lenis = new Lenis({ lerp: 0.09 });
-    lenis.on("scroll", ScrollTrigger.update);
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    // Lenis smooth-scroll fights touch scrolling and ScrollTrigger on iOS.
+    // Native scroll on phones; Lenis only on desktop.
+    let lenis: Lenis | null = null;
+    let raf: ((time: number) => void) | null = null;
+    if (!mobile) {
+      lenis = new Lenis({ lerp: 0.09 });
+      lenis.on("scroll", ScrollTrigger.update);
+      raf = (time: number) => lenis!.raf(time * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const ctx = gsap.context(() => {
       const handoff = ScrollTrigger.create({
@@ -98,8 +115,6 @@ export default function HomeEnhancer() {
           duration: 0.95,
           ease: "power3.out",
           stagger: 0.055,
-          // Avoid leaving words stuck in the from-state when Lenis/layout
-          // settle after ScrollTrigger measures (common on mobile Safari).
           immediateRender: false,
           scrollTrigger: {
             trigger: el,
@@ -146,14 +161,15 @@ export default function HomeEnhancer() {
         });
       });
 
-      // Remeasure after first paint + fonts so above-the-fold triggers fire on phones.
       requestAnimationFrame(() => ScrollTrigger.refresh());
+      // Second refresh after fonts/layout — mobile Safari often measures early.
+      window.setTimeout(() => ScrollTrigger.refresh(), 400);
     }, root);
 
     return () => {
       ctx.revert();
-      gsap.ticker.remove(raf);
-      lenis.destroy();
+      if (raf) gsap.ticker.remove(raf);
+      lenis?.destroy();
       scrollBus.p = 0;
       root.style.removeProperty("--story-veil");
       const yard = root.querySelector<HTMLElement>(".hero-yard");

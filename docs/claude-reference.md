@@ -235,7 +235,7 @@ After homepage / CSS / Navbar changes: `npm run build && npm run test:e2e`.
 
 ### Homepage hero yard video
 
-The homepage opens on a **fixed** live-bottom yard loop (`/media/yard-sideload.mp4`, poster `/media/yard-sideload.jpg`) rendered once in `StorySections` (`YardBackdrop`). Tractor + rounded aluminum live-bottom, loader **beside the mid-body on the right** dumping into the tub (not the rear). Past the hero, `HomeEnhancer` fades that yard and the `.story-rest` cream veil together and the scroll camera flies the R3F scene. Do not GSAP-pin the hero (React `insertBefore` crash). `HeroYardVideo` sets `src` after mount and skips under `prefers-reduced-motion`. Reduced motion never mounts the canvas.
+The homepage opens on a **fixed** live-bottom yard loop (`/media/yard-sideload.mp4`, poster `/media/yard-sideload.jpg`) rendered once in `StorySections` (`YardBackdrop`). Tractor + rounded aluminum live-bottom, loader **beside the mid-body on the right** dumping into the tub (not the rear). On desktop, `HomeEnhancer` fades that yard into the R3F scene via `yardCover` / `sceneProgress`. On phones (`pointer: coarse` or ≤767px): **no WebGL**, **no Lenis** (native scroll), yard stays up the whole page — WebGL freezes Safari and Lenis breaks ScrollTrigger. The MP4 must be silent Baseline H.264 (`-an`); an AAC track blocks iOS autoplay even when muted. `src` stays in the video markup. Do not GSAP-pin the hero. Reduced motion never mounts the canvas.
 
 ### CSP (enforcing)
 

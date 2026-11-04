@@ -294,11 +294,8 @@
   }
 
   .hero-yard-video {
-    opacity: 0;
-    transition: opacity 700ms ease;
-  }
-
-  .hero-yard-video[src] {
+    /* Stay visible immediately — waiting on [src] opacity hid the loop on
+       phones while the poster looked like a dead still. */
     opacity: 1;
   }
 
