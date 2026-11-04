@@ -84,6 +84,9 @@ export default function HomeEnhancer() {
     };
 
     gsap.registerPlugin(ScrollTrigger);
+    // Instagram / iOS in-app browsers fire spurious resize events that
+    // remeasure ScrollTrigger mid-tween and leave counters stuck at 0.
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     // Lenis smooth-scroll fights touch scrolling and ScrollTrigger on iOS.
     // Native scroll on phones; Lenis only on desktop.
@@ -119,6 +122,7 @@ export default function HomeEnhancer() {
           scrollTrigger: {
             trigger: el,
             start: "top 88%",
+            once: true,
             toggleActions: "play none none none",
           },
         });
@@ -135,35 +139,52 @@ export default function HomeEnhancer() {
           scrollTrigger: {
             trigger: el,
             start: "top 90%",
+            once: true,
             toggleActions: "play none none none",
           },
         });
       });
 
+      // IntersectionObserver for counters — ScrollTrigger+gsap.to({v:0}) was
+      // leaving 0.00 stuck in Instagram/Safari after a late refresh.
+      const tickerIo = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target as HTMLElement;
+            tickerIo.unobserve(el);
+            if (el.dataset.tickerDone === "1") continue;
+            el.dataset.tickerDone = "1";
+            const value = parseFloat(el.dataset.value ?? "0");
+            const decimals = parseInt(el.dataset.decimals ?? "0", 10);
+            const prefix = el.dataset.prefix ?? "";
+            const suffix = el.dataset.suffix ?? "";
+            const format = (v: number) =>
+              `${prefix}${v.toFixed(decimals)}${suffix}`;
+            const state = { v: 0 };
+            gsap.to(state, {
+              v: value,
+              duration: mobile ? 1.1 : 1.7,
+              ease: "power2.out",
+              onUpdate: () => {
+                el.textContent = format(state.v);
+              },
+              onComplete: () => {
+                el.textContent = format(value);
+              },
+            });
+          }
+        },
+        { threshold: 0.35, rootMargin: "0px 0px -8% 0px" },
+      );
       root.querySelectorAll<HTMLElement>("[data-ticker]").forEach((el) => {
-        const value = parseFloat(el.dataset.value ?? "0");
-        const decimals = parseInt(el.dataset.decimals ?? "0", 10);
-        const prefix = el.dataset.prefix ?? "";
-        const suffix = el.dataset.suffix ?? "";
-        const state = { v: 0 };
-        gsap.to(state, {
-          v: value,
-          duration: 1.7,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 90%",
-            toggleActions: "play none none none",
-          },
-          onUpdate: () => {
-            el.textContent = `${prefix}${state.v.toFixed(decimals)}${suffix}`;
-          },
-        });
+        tickerIo.observe(el);
       });
 
+      // One remasure after layout — never again while tweens are running.
       requestAnimationFrame(() => ScrollTrigger.refresh());
-      // Second refresh after fonts/layout — mobile Safari often measures early.
-      window.setTimeout(() => ScrollTrigger.refresh(), 400);
+
+      return () => tickerIo.disconnect();
     }, root);
 
     return () => {
