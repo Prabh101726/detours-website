@@ -91,7 +91,7 @@ function ActHero() {
         />
 
         <Reveal delay={0.35} className="mt-8 max-w-xl">
-          <p className="text-lg leading-relaxed text-text-muted">
+          <p className="story-copy text-lg leading-relaxed text-text-muted">
             Dispatch, live tracking, proof-of-delivery, and HST invoicing — your
             gravel, dump, and live-bottom fleet on one command deck. Built for
             5–500 trucks.
@@ -169,7 +169,7 @@ function ActDispatch() {
             className="text-[clamp(2.6rem,6.5vw,5.5rem)] text-text-primary"
           />
           <Reveal delay={0.2} className="mt-7">
-            <p className="text-lg leading-relaxed text-text-muted">
+            <p className="story-copy text-lg leading-relaxed text-text-muted">
               A customer texts you a load. It lands in Detours as a structured
               job — material, tonnage, plant, dump site — and hits your
               driver&rsquo;s phone in seconds. No whiteboard. No 6&nbsp;AM phone
@@ -212,7 +212,7 @@ function ActHaul() {
             className="text-[clamp(2.6rem,6.5vw,5.5rem)] text-text-primary"
           />
           <Reveal delay={0.2} className="mt-7">
-            <p className="text-lg leading-relaxed text-text-muted">
+            <p className="story-copy text-lg leading-relaxed text-text-muted">
               Watch the whole fleet move on one map — position, speed, and cycle
               status off each driver&rsquo;s phone. You&rsquo;ll know a truck is
               stuck at the plant before the plant does.
@@ -251,7 +251,7 @@ function ActPod() {
             className="text-[clamp(2.6rem,6.5vw,5.5rem)] text-text-primary"
           />
           <Reveal delay={0.2} className="mt-7">
-            <p className="text-lg leading-relaxed text-text-muted">
+            <p className="story-copy text-lg leading-relaxed text-text-muted">
               The driver snaps the scale ticket. AI reads it, matches the route,
               applies your rates and fuel surcharge, and drafts the invoice —
               HST done right, to the cent.
@@ -368,7 +368,7 @@ function ActAgents() {
             className="text-[clamp(2.6rem,6.5vw,5.5rem)] text-text-primary"
           />
           <Reveal delay={0.2} className="mt-7">
-            <p className="text-lg leading-relaxed text-text-muted">
+            <p className="story-copy text-lg leading-relaxed text-text-muted">
               While you run trucks, five AI agents run the back office — on
               schedule, on their own, writing every action to an audit log you
               can read.

@@ -328,39 +328,37 @@
       object-position: 70% 46%;
     }
 
-    /* Mobile: leave an upper-right window so the loader loop still reads as
-       motion, but cream the copy column hard — Instagram iPhone captures
-       showed muted body text disappearing into gravel/tire. */
+    /* Mobile: open the yard so the loader loop is visible again. Copy
+       contrast comes from .story-copy panels + darker muted text — not a
+       full-screen cream blanket (that killed the motion on Instagram). */
     .hero-yard-wash {
       background:
-        radial-gradient(
-          ellipse 75% 58% at 88% 26%,
-          rgba(252, 251, 249, 0.04) 0%,
-          rgba(252, 251, 249, 0.5) 52%,
-          rgba(252, 251, 249, 0.9) 100%
+        linear-gradient(
+          105deg,
+          rgba(252, 251, 249, 0.78) 0%,
+          rgba(252, 251, 249, 0.4) 36%,
+          rgba(252, 251, 249, 0.1) 62%,
+          rgba(252, 251, 249, 0.04) 100%
         ),
         linear-gradient(
           180deg,
-          rgba(252, 251, 249, 0.42) 0%,
-          rgba(252, 251, 249, 0.72) 52%,
-          rgba(252, 251, 249, 0.92) 100%
+          rgba(252, 251, 249, 0.28) 0%,
+          transparent 38%,
+          rgba(252, 251, 249, 0.22) 100%
         );
     }
 
-    .story-rest::before {
-      background: linear-gradient(
-        180deg,
-        rgba(252, 251, 249, 0.5) 0%,
-        rgba(252, 251, 249, 0.78) 24%,
-        rgba(252, 251, 249, 0.94) 55%,
-        rgba(252, 251, 249, 0.98) 100%
-      );
-    }
-
-    /* Darker muted copy over the yard photo (default #6f6f78 fails WCAG
-       against mid-tone gravel once the wash is open for motion). */
     #home-story .text-text-muted {
       color: #3d3d44;
+    }
+
+    #home-story .story-copy {
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.85rem;
+      margin-inline: -0.85rem;
+      background: rgba(252, 251, 249, 0.78);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
   }
 
