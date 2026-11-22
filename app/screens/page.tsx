@@ -5,9 +5,9 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/screens", {
-  title: "Screens — Detours Fleet Management",
+  title: "Driver to Owner App Screens and Live Workflow",
   description:
-    "See how driver updates flow to the owner dashboard in real time with the Detours screen interface.",
+    "See how driver updates, delivery checkpoints, and proof of delivery uploads flow from the phone to the owner dashboard in real time in Detours.",
 });
 
 const flowEvents = [

@@ -7,8 +7,9 @@ import GlassCard from "@/components/GlassCard";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/about", {
-  title: "About — Detours Fleet Management",
-  description: "Built in Ontario for Ontario trucking fleets.",
+  title: "Built in Ontario, for Ontario Trucking Fleets",
+  description:
+    "Detours is fleet management software built in Ontario for Ontario trucking fleets. CAD pricing, HST built in, MTO compliance, and an app made for drivers.",
 });
 
 const iconProps = { className: "w-6 h-6", style: { color: "#ff6a00" }, "aria-hidden": true as const };

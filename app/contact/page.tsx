@@ -5,8 +5,9 @@ import ContactForm from "@/components/ContactForm";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/contact", {
-  title: "Contact — Detours Fleet Management",
-  description: "Book a demo or send us a message. We reply within 1 business day.",
+  title: "Book a Fleet Management Demo",
+  description:
+    "Book a demo of Detours or send us a message about your Ontario fleet. We reply within 1 business day, or email contact@detours-app.com.",
 });
 
 export default function ContactPage() {

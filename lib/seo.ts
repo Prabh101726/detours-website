@@ -37,7 +37,8 @@ export function withCanonical(
 
   // Next replaces openGraph/twitter per segment (no shallow merge with the
   // layout). Re-assert the shared fields every page needs, or og:type /
-  // og:site_name / og:locale and twitter:card vanish from the HTML.
+  // og:site_name / og:locale / og:image and twitter:card vanish from the HTML.
+  // The root opengraph-image file only reaches the "/" segment on its own.
   return {
     ...meta,
     ...(absoluteTitle
@@ -53,6 +54,7 @@ export function withCanonical(
       type: "website",
       siteName: "Detours",
       locale: "en_CA",
+      images: ["/opengraph-image"],
       ...meta.openGraph,
       url: canonical,
       ...(absoluteTitle ? { title: absoluteTitle } : {}),

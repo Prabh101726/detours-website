@@ -99,27 +99,55 @@ export const metadata: Metadata = {
   category: "business",
 };
 
+const ORG_ID = `${SITE_URL}/#organization`;
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Detours",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, iOS, Android",
-  description:
-    "Fleet management for growing Ontario trucking fleets. Dispatch, POD, fuel logs, driver payroll, and HST invoicing in one app.",
-  url: SITE_URL,
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "CAD",
-    description: "30-day free trial. No credit card required.",
-  },
-  areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
-  publisher: {
-    "@type": "Organization",
-    name: "SRV Freight Inc.",
-    alternateName: "Detours Fleet Ops",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: "Detours Fleet Ops",
+      legalName: "SRV Freight Inc.",
+      url: SITE_URL,
+      email: "contact@detours-app.com",
+      areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: "contact@detours-app.com",
+        url: `${SITE_URL}/contact`,
+        areaServed: "CA-ON",
+        availableLanguage: "en",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Detours",
+      url: SITE_URL,
+      inLanguage: "en-CA",
+      publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#software`,
+      name: "Detours",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, iOS, Android",
+      description:
+        "Fleet management for growing Ontario trucking fleets. Dispatch, POD, fuel logs, driver payroll, and HST invoicing in one app.",
+      url: SITE_URL,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "CAD",
+        description: "30-day free trial. No credit card required.",
+      },
+      areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
+      publisher: { "@id": ORG_ID },
+    },
+  ],
 };
 
 export default function RootLayout({

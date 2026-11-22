@@ -12,9 +12,9 @@ import FeatureCard from "@/components/FeatureCard";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/features", {
-  title: "Features — Detours Fleet Management",
+  title: "Fleet Management Features for Ontario Trucking",
   description:
-    "Dispatch, POD, fuel tracking, driver payroll, HST invoicing, and MTO pre-trip inspections — all in one app.",
+    "Dispatch, proof of delivery, fuel tracking, driver payroll, HST invoicing, and MTO pre-trip inspections in one app for growing Ontario fleets.",
 });
 
 const iconProps = { className: "w-5 h-5", style: { color: "#ff6a00" } };

@@ -6,8 +6,9 @@ import GlassCard from "@/components/GlassCard";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/pricing", {
-  title: "Pricing — Detours Fleet Management",
-  description: "Simple, transparent pricing for growing Ontario fleets.",
+  title: "Pricing for Ontario Trucking Fleets",
+  description:
+    "Start with a 30-day free trial of Detours: unlimited drivers, dispatch, POD, fuel tracking, payroll, and HST invoicing. No credit card required.",
 });
 
 const stripeLink = process.env.NEXT_PUBLIC_STRIPE_PRO_LINK || "";

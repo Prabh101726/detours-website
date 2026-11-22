@@ -14,7 +14,7 @@ import GlassCard from "@/components/GlassCard";
 import { withCanonical } from "@/lib/seo";
 
 export const metadata: Metadata = withCanonical("/ai-automation", {
-  title: "AI Automation — Detours Fleet Management",
+  title: "AI Automation for Fleet Billing and POD",
   description:
     "AI-powered POD processing, invoice building, and maintenance reporting — live in Detours. Less manual work, clearer records, owner approval at every step.",
 });

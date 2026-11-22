@@ -21,7 +21,7 @@ export default function FeatureCard({ icon, title, description, benefit }: Featu
       >
         {icon}
       </div>
-      <h3 className="text-base font-bold text-text-primary mb-2">{title}</h3>
+      <h2 className="text-base font-bold text-text-primary mb-2">{title}</h2>
       <p className="text-sm text-text-muted leading-relaxed flex-1">{description}</p>
       <span
         className="font-mono text-xs uppercase tracking-[0.12em] mt-4 pt-4 border-t"
