@@ -1,3 +1,4 @@
+import { TRIAL_DAYS } from "@/lib/trial";
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -142,7 +143,7 @@ const jsonLd = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "CAD",
-        description: "30-day free trial. No credit card required.",
+        description: `${TRIAL_DAYS}-day free trial. No credit card required.`,
       },
       areaServed: { "@type": "AdministrativeArea", name: "Ontario, Canada" },
       publisher: { "@id": ORG_ID },

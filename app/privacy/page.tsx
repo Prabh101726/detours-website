@@ -1,3 +1,4 @@
+import { PolicyPage } from "@/components/FleetPages";
 // app/privacy/page.tsx
 import type { Metadata } from "next";
 import { withCanonical } from "@/lib/seo";
@@ -193,30 +194,8 @@ const privacyHtml = `
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-3xl mx-auto px-8 lg:px-12 pt-10 pb-28">
-      <div className="mb-12 pt-1">
-        <p
-          className="font-mono text-xs uppercase tracking-[0.2em] mb-5"
-          style={{ color: "#ff6a00" }}
-        >
-          Legal
-        </p>
-        <h1
-          className="font-display leading-[1.08] mb-4"
-          style={{ fontSize: "clamp(2.4rem, 5vw, 3.5rem)", color: "#16161a" }}
-        >
-          Privacy Policy
-        </h1>
-        <p style={{ color: "#64748b", fontSize: 14 }}>
-          Last updated: October 18, 2026 &middot; Governing law: Ontario, Canada (PIPEDA)
-        </p>
-      </div>
-
-      <div
-        className="glass p-8 privacy-body"
-        style={{ color: "#f1f5f9", lineHeight: 1.7, fontSize: 14 }}
-        dangerouslySetInnerHTML={{ __html: privacyHtml }}
-      />
-    </div>
+    <PolicyPage path="/privacy" title="Privacy Policy" date={<>Last updated: October 18, 2026 &middot; Governing law: Ontario, Canada (PIPEDA)</>}>
+      <div className="privacy-body" dangerouslySetInnerHTML={{ __html: privacyHtml }} />
+    </PolicyPage>
   );
 }

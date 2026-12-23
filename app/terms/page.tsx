@@ -1,3 +1,4 @@
+import { PolicyPage } from "@/components/FleetPages";
 // app/terms/page.tsx
 import type { Metadata } from "next";
 import { withCanonical } from "@/lib/seo";
@@ -138,30 +139,8 @@ const termsHtml = `
 
 export default function TermsPage() {
   return (
-    <div className="max-w-3xl mx-auto px-8 lg:px-12 pt-10 pb-28">
-      <div className="mb-12 pt-1">
-        <p
-          className="font-mono text-xs uppercase tracking-[0.2em] mb-5"
-          style={{ color: "#ff6a00" }}
-        >
-          Legal
-        </p>
-        <h1
-          className="font-display leading-[1.08] mb-4"
-          style={{ fontSize: "clamp(2.4rem, 5vw, 3.5rem)", color: "#16161a" }}
-        >
-          Terms of Service
-        </h1>
-        <p style={{ color: "#64748b", fontSize: 14 }}>
-          Last updated: October 18, 2026 &middot; Governing law: Ontario, Canada
-        </p>
-      </div>
-
-      <div
-        className="glass p-8 terms-body"
-        style={{ color: "#f1f5f9", lineHeight: 1.7, fontSize: 14 }}
-        dangerouslySetInnerHTML={{ __html: termsHtml }}
-      />
-    </div>
+    <PolicyPage path="/terms" title="Terms of Service" date={<>Last updated: October 18, 2026 &middot; Governing law: Ontario, Canada</>}>
+      <div className="terms-body" dangerouslySetInnerHTML={{ __html: termsHtml }} />
+    </PolicyPage>
   );
 }

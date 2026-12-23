@@ -27,7 +27,7 @@ Detours Fleet Ops is a registered business name of SRV Freight Inc. The product 
 - [Features](https://detours-app.com/features): Capability overview
 - [Screens](https://detours-app.com/screens): Driver ↔ owner flow
 - [AI Automation](https://detours-app.com/ai-automation): AI agents and audit trail
-- [Pricing](https://detours-app.com/pricing): Plans and trial
+- [Pricing](https://detours-app.com/pricing): Plans and 14-day free trial
 - [About](https://detours-app.com/about): Company
 - [Contact](https://detours-app.com/contact): Book a demo
 - [Privacy Policy](https://detours-app.com/privacy)

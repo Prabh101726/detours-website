@@ -11,7 +11,7 @@ test.describe("homepage SSR", () => {
     expect(res.ok()).toBeTruthy();
     const html = await res.text();
 
-    expect(html).toMatch(/OPERATING/);
+    expect(html).toMatch(/OPERATING/i);
 
     const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
     expect(mainMatch).not.toBeNull();

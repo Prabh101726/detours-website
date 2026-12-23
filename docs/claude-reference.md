@@ -7,7 +7,23 @@ Stack: **Next.js 16**, **React 19**, **Tailwind 4**, deployed on **Vercel**.
 
 ## Homepage architecture
 
-The homepage (`/`) is a **server + client split** for SEO and CLS.
+### December 23 local redesign
+
+The branch uses server-rendered StorySections with client islands for LoadExample and ContactForm. DemoSection is shared between the homepage and /contact. The desktop hero uses quarry-sunset.webp. The walkthrough shows sample data only. The shared navbar uses #demo on the homepage. No automatic submissions or customer logos. Preserve the three explicit sample controls and native anchor navigation.
+
+The sections describing HomeEnhancer, the pinned yard background and the 3D handoff below document the previous design. Those components are retained for reference and are not mounted in this redesign.
+
+### Interactive product walkthrough
+
+HaulDemo is a local simulation shared by the home and app tour routes. Its illustrated map is schematic. FleetWidgets contains the user-initiated yard film, sample assistant tasks, five-day owner chart and time calculator. Nothing in these examples calls the live app. Use the existing yard clip on explicit play only. Keep the still visible until playback succeeds. Native CSS view timelines provide progressive scroll reveals. Keep reduced motion and small screens functional without a scroll library.
+
+### Site-wide layouts on the redesign branch
+
+All 13 sitemap routes share the light navigation, cream background and dark footer. FleetPages.tsx supplies Intro, NextStep, PolicyPage and the policy directory. Features and app tour use native disclosure controls. The two images cab-ticket.webp and fleet-road.webp are illustrations generated for the site. The mobile menu switches at 1024px. Keep the existing Stripe link fallback and contact action when styling pricing or trial links.
+
+Marketing trial length comes from lib/trial.ts. The owner confirmed 14 days to match the account agreement. Other legal deadlines remain unchanged.
+
+### Previous homepage architecture
 
 | File | Role |
 |------|------|
@@ -193,6 +209,8 @@ focused link and hides it inside its 64px band. Verified with
 
 | Commit | Date | Summary |
 |--------|------|---------|
+| Local demo | Dec 23, 2026 | Glass product menu, interactive trip, owner totals, agent examples and calculator. |
+| Local redesign | Dec 23, 2026 | Quarry hero, interactive sample load, inline demo form, contact layout and shared navigation and footer. |
 | `3a7f412` | Aug 15 | Mobile menu collapses to 0px — killed the phantom click strip |
 | *(this branch)* | Aug 15 | QA fixes: heading line spaces, fuel surcharge cell, 44px tap target, skip link |
 | `41b6391` | Jul 3 | Hydration crash fix: cache `useSyncExternalStore` snapshot |
@@ -235,6 +253,8 @@ After homepage / CSS / Navbar changes: `npm run build && npm run test:e2e`.
 
 ### Homepage hero yard video
 
+The prior design used the following setup.
+
 The homepage opens on a **fixed** live-bottom yard (`/media/yard-sideload.mp4`, poster `/media/yard-sideload.jpg`) rendered once in `StorySections` (`YardBackdrop`). Tractor + rounded aluminum live-bottom, loader **beside the mid-body on the right** dumping into the tub (not the rear). On desktop the MP4 loops, then `HomeEnhancer` fades that yard into the R3F scene via `yardCover` / `sceneProgress`. On phones (`pointer: coarse` or ≤767px): **poster still only** (video `display:none` + `src` stripped), **no WebGL**, **no Lenis** (native scroll), yard stays up the whole page. Instagram/iOS autoplay vs cream-wash contrast was a lose-lose (Nov 4 2026) — do not reintroduce the mobile yard loop without a real device proof. Desktop MP4 must stay silent Baseline H.264 (`-an`). Do not GSAP-pin the hero. Reduced motion never mounts the canvas.
 
 ### CSP (enforcing)
@@ -266,4 +286,4 @@ Without keys, Turnstile is skipped (server warning in production only); honeypot
 
 ---
 
-*Last updated: Nov 4, 2026 — mobile yard is poster-only; desktop keeps the loop → 3D crossfade. No hero pin.*
+*Updated Dec 23, 2026. See the local redesign note above for the current branch.*

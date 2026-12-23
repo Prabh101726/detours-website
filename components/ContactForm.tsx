@@ -82,13 +82,17 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (state === "loading") return;
     if (SITE_KEY && !turnstileToken) {
       setState("error");
       setErrorMsg("Please complete the security check.");
       return;
     }
     setState("loading");
-    const result = await sendContactEmail({ ...form, turnstileToken });
+    const result = await sendContactEmail({ ...form, turnstileToken }).catch(() => ({
+      success: false,
+      error: "We couldn’t confirm delivery. Check your connection or email contact@detours-app.com.",
+    }));
     if (result.success) {
       setState("success");
     } else {
@@ -103,7 +107,7 @@ export default function ContactForm() {
 
   if (state === "success") {
     return (
-      <div className="glass p-8 text-center">
+      <div className="glass p-8 text-center" role="status">
         <span className="text-4xl block mb-4" aria-hidden="true">
           ✅
         </span>
@@ -146,6 +150,7 @@ export default function ContactForm() {
           </label>
           <input
             id="contact-name"
+          autoComplete="name"
             name="name"
             value={form.name}
             onChange={handleChange}
@@ -163,6 +168,7 @@ export default function ContactForm() {
           </label>
           <input
             id="contact-company"
+          autoComplete="organization"
             name="company"
             value={form.company}
             onChange={handleChange}
@@ -181,6 +187,7 @@ export default function ContactForm() {
         </label>
         <input
           id="contact-email"
+          autoComplete="email"
           name="email"
           type="email"
           value={form.email}
@@ -199,6 +206,8 @@ export default function ContactForm() {
         </label>
         <input
           id="contact-phone"
+          autoComplete="tel"
+          type="tel"
           name="phone"
           value={form.phone}
           onChange={handleChange}
@@ -239,7 +248,7 @@ export default function ContactForm() {
         disabled={state === "loading"}
         className="bg-brand-orange text-white font-bold py-3.5 rounded-xl hover:bg-brand-orange-light transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {state === "loading" ? "Sending..." : "Send Message →"}
+        {state === "loading" ? "Sending..." : "Send message"}
       </button>
       <p className="text-xs text-text-muted text-center">
         We typically reply within 1 business day.

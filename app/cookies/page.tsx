@@ -1,3 +1,4 @@
+import { PolicyPage } from "@/components/FleetPages";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { withCanonical } from "@/lib/seo";
@@ -10,30 +11,9 @@ export const metadata: Metadata = withCanonical("/cookies", {
 
 export default function CookiesPage() {
   return (
-    <div className="max-w-3xl mx-auto px-8 lg:px-12 pt-10 pb-28">
-      <div className="mb-12 pt-1">
-        <p
-          className="font-mono text-xs uppercase tracking-[0.2em] mb-5"
-          style={{ color: "#ff6a00" }}
-        >
-          Legal
-        </p>
-        <h1
-          className="font-display leading-[1.08] mb-4"
-          style={{ fontSize: "clamp(2.4rem, 5vw, 3.5rem)", color: "#16161a" }}
-        >
-          Cookie Notice
-        </h1>
-        <p style={{ color: "#64748b", fontSize: 14 }}>
-          Last updated: October 18, 2026 &middot; Governing law: Ontario /
-          Quebec, Canada
-        </p>
-      </div>
-
-      <div
-        className="glass p-8 space-y-6"
-        style={{ color: "#2a2a30", lineHeight: 1.7, fontSize: 14 }}
-      >
+    <PolicyPage path="/cookies" title="Cookie Notice" date={<>Last updated: October 18, 2026 &middot; Governing law: Ontario /
+          Quebec, Canada</>}>
+      <div className="space-y-6">
         <p>
           Detours Fleet Ops is a registered business name of SRV Freight Inc.
           This Cookie Notice explains how SRV Freight Inc., operating as
@@ -107,6 +87,6 @@ export default function CookiesPage() {
           .
         </p>
       </div>
-    </div>
+    </PolicyPage>
   );
 }

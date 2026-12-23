@@ -63,3 +63,6 @@ next-env.d.ts
 .gstack/
 
 *storybook.log
+
+# Local, generated browser preview
+/2027 design/
